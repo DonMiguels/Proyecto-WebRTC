@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSP temporalmente desactivado para pruebas -->
+    <title>WebRTC P2P Demo con PeerJS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> WebRTC P2P Demo</h1>
+            <p>Comunicación punto a punto con PeerJS</p>
+        </div>
+
+        <div class="connection-info">
+            <div class="peer-id-section">
+                <label>Tu Peer ID:</label>
+                <div class="peer-id-display" id="peerIdDisplay">
+                    <span class="loading"></span> Conectando...
+                </div>
+            </div>
+
+            <div class="remote-id-section">
+                <label for="remotePeerId">Peer ID Remoto:</label>
+                <input type="text" id="remotePeerId" placeholder="Ingresa el ID del peer remoto">
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="cameraBtn" disabled>
+                📷 Encender Cámara
+            </button>
+            <button class="btn btn-success" id="callBtn" disabled>
+                📞 Llamar
+            </button>
+        </div>
+
+        <div class="video-container">
+            <div class="video-wrapper">
+                <h3>Video Local</h3>
+                <video id="localVideo" autoplay muted playsinline></video>
+            </div>
+            <div class="video-wrapper">
+                <h3>Video Remoto</h3>
+                <video id="remoteVideo" autoplay playsinline></video>
+            </div>
+        </div>
+
+        <div class="status">
+            <h3>📊 Estado de la Conexión</h3>
+            <div class="status-message" id="statusMessage">
+                Esperando conexión al servidor PeerJS...
+            </div>
+        </div>
+    </div>
+
+    <!-- PeerJS CDN -->
+    <script src="https://unpkg.com/peerjs@1.5.1/dist/peerjs.min.js"></script>
+    <!-- Aplicación principal -->
+    <script src="app.js"></script>
+</body>
+</html>
